@@ -6,6 +6,12 @@ automated workflow, replacing the security-room register and notice board.
 
 **Live demo:** frontend `http://localhost:5173` · backend API docs `http://localhost:8000/docs`
 
+## 🌐 Public deployment (share with the team)
+- **App:** https://manoj5415.github.io/FindIt-AI/ (GitHub Pages, served from the `gh-pages` branch)
+- **Backend:** https://findit-ai-7u9t.onrender.com · API docs: https://findit-ai-7u9t.onrender.com/docs
+- Demo logins: `aarav@demo.in / demo123` · admin `admin@findit.ai / admin123`
+- Free-tier notes: Render spins down when idle (first visit ~1 min to wake); data resets on redeploy and auto-reseeds; hosted backend runs the classical fallback engine (local runs full CLIP+MiniLM). The frontend build bakes `VITE_API_URL` at build time — rebuild + push `gh-pages` if the backend URL ever changes.
+
 ---
 
 ## ⚡ Quick start (Windows)

@@ -1,6 +1,7 @@
 # Render Blueprint — one-click backend deployment for FindIt AI.
 # In Render dashboard: New → Blueprint → select Manoj5415/FindIt-AI → Apply.
-# Frontend (GitHub Pages) talks to https://findit-ai.onrender.com/api
+# Frontend (GitHub Pages) talks to https://findit-ai-7u9t.onrender.com/api
+# NOTE: Render assigned URL with -7u9t suffix (bare "findit-ai" was taken).
 services:
   - type: web
     name: findit-ai
