@@ -1,0 +1,19 @@
+# Render Blueprint — one-click backend deployment for FindIt AI.
+# In Render dashboard: New → Blueprint → select Manoj5415/FindIt-AI → Apply.
+# Frontend (GitHub Pages) talks to https://findit-ai.onrender.com/api
+services:
+  - type: web
+    name: findit-ai
+    runtime: python
+    plan: free
+    rootDir: backend
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn app.main:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /api/health
+    envVars:
+      - key: FINDIT_EMBEDDING_MODE
+        value: fallback
+      - key: FINDIT_AUTO_SEED
+        value: "1"
+      - key: FINDIT_CORS_ORIGINS
+        value: https://manoj5415.github.io,http://localhost:5173,http://localhost:4173
