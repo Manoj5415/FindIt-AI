@@ -1,0 +1,22 @@
+name: Keep FindIt backend awake
+
+# Render's free tier spins down after 15 minutes without traffic.
+# Pinging /api/health every 5 minutes keeps the backend responsive 24x7
+# for team demos (first ping after idle may take ~1 min while it wakes;
+# --max-time 120 lets that wake-up complete inside the request).
+
+on:
+  schedule:
+    - cron: "*/5 * * * *"
+  workflow_dispatch:
+
+permissions: {}
+
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Ping backend health endpoint
+        run: |
+          curl -sS --max-time 120 https://findit-ai-7u9t.onrender.com/api/health || true
+          echo "ping done at $(date -u)"
