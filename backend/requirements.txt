@@ -1,0 +1,10 @@
+# Core stack — everything needed for the full demo (installs in ~1 min)
+fastapi>=0.110
+uvicorn[standard]>=0.29
+sqlalchemy>=2.0
+pydantic>=2.6
+python-multipart>=0.0.9
+Pillow>=10.3
+numpy>=1.26
+PyJWT>=2.8
+httpx>=0.27

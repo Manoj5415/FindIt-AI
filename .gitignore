@@ -1,0 +1,15 @@
+backend/.venv/
+backend/findit.db
+backend/smoke_test.db
+backend/uploads/*.jpg
+backend/uploads/*.jpeg
+backend/uploads/*.png
+*.log
+backend/__pycache__/
+backend/app/__pycache__/
+backend/app/*/__pycache__/
+frontend/node_modules/
+frontend/dist/
+models/hf/
+.env
+*.pyc

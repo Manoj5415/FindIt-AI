@@ -1,0 +1,12 @@
+# OPTIONAL deep-learning stack (CLIP image embeddings + MiniLM text embeddings).
+# The app runs fully without this via classical fallback features; install for the
+# real AI mode. Large download (~2.5 GB with CUDA torch). After installing,
+# restart the backend — first match call downloads CLIP + MiniLM weights once
+# into ..\models\hf (then works offline).
+# Windows + NVIDIA GPU (cu124):
+#   pip install -r requirements-ai.txt --index-url https://download.pytorch.org/whl/cu124
+# CPU-only lab PC: use the default PyPI wheels instead.
+torch
+torchvision
+transformers
+sentence-transformers
