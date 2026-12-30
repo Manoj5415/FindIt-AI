@@ -118,8 +118,41 @@ class Notification(Base):
     user_id = Column(Integer, ForeignKey("users.id"), nullable=False, index=True)
     title = Column(String(255), default="")
     body = Column(Text, default="")
-    kind = Column(String(40), default="info")  # match | claim | verified | returned | info
+    kind = Column(String(40), default="info")  # match | claim | verified | returned | info | points
     item_id = Column(Integer, ForeignKey("items.id"), nullable=True)
     channel = Column(String(20), default="in_app")  # in_app | email | in_app+email
     is_read = Column(Boolean, default=False)
     created_at = Column(DateTime(timezone=True), default=now)
+
+
+class LoyaltyPoint(Base):
+    __tablename__ = "loyalty_points"
+    id = Column(Integer, primary_key=True)
+    user_id = Column(Integer, ForeignKey("users.id"), nullable=False, index=True)
+    points = Column(Integer, nullable=False)  # positive = earned, negative = redeemed
+    reason = Column(String(200), nullable=False)
+    reference_type = Column(String(40), default="")  # handover | redemption | bonus
+    reference_id = Column(Integer, nullable=True)  # claim id / coupon redemption id
+    created_at = Column(DateTime(timezone=True), default=now)
+
+
+class Coupon(Base):
+    __tablename__ = "coupons"
+    id = Column(Integer, primary_key=True)
+    code = Column(String(32), unique=True, index=True, nullable=False)
+    title = Column(String(200), nullable=False)
+    description = Column(Text, default="")
+    points_required = Column(Integer, nullable=False, default=0)
+    discount_type = Column(String(20), default="percentage")  # percentage | fixed
+    discount_value = Column(Float, default=0.0)
+    expiry_date = Column(DateTime(timezone=True), nullable=True)
+    is_active = Column(Boolean, default=True, index=True)
+    created_at = Column(DateTime(timezone=True), default=now)
+
+
+class CouponRedemption(Base):
+    __tablename__ = "coupon_redemptions"
+    id = Column(Integer, primary_key=True)
+    user_id = Column(Integer, ForeignKey("users.id"), nullable=False, index=True)
+    coupon_id = Column(Integer, ForeignKey("coupons.id"), nullable=False, index=True)
+    redeemed_at = Column(DateTime(timezone=True), default=now)

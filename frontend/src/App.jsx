@@ -7,6 +7,7 @@ import Report from "./pages/Report.jsx";
 import Detail from "./pages/Detail.jsx";
 import { Login, Register } from "./pages/Auth.jsx";
 import { Admin, MyItems, Notifications } from "./pages/Dashboard.jsx";
+import Rewards from "./pages/Rewards.jsx";
 
 function hashToRoute() {
   const parts = (window.location.hash || "").replace(/^#\/?/, "").split("/").filter(Boolean);
@@ -27,7 +28,13 @@ export default function App() {
   const [route, setRoute] = useState(hashToRoute);
   const [toasts, setToasts] = useState([]);
   const [badgeNonce, setBadgeNonce] = useState(0);
+  const [points, setPoints] = useState(null);
   const [unread] = useUnread(user, route.name + badgeNonce);
+
+  useEffect(() => {
+    if (!user) { setPoints(null); return; }
+    api.loyaltyBalance().then((b) => setPoints(b.total_points)).catch(() => {});
+  }, [user]);
 
   const go = useCallback((name, opts = {}) => {
     const next = { name, ...opts };
@@ -63,7 +70,7 @@ export default function App() {
 
   return (
     <div className="app">
-      <Nav user={user} page={route.name} go={go} unread={unread} onLogout={onLogout} />
+      <Nav user={user} page={route.name} go={go} unread={unread} onLogout={onLogout} points={points} />
       {route.name === "home" && <Home go={go} user={user} openItem={openItem} />}
       {route.name === "board" && <Board go={go} openItem={openItem} preset={route} />}
       {route.name === "report" && <Report user={user} go={go} notify={notify} presetType={route.type || "lost"} openItem={openItem} />}
@@ -71,6 +78,7 @@ export default function App() {
       {route.name === "myitems" && <MyItems user={user} go={go} openItem={openItem} notify={notify} />}
       {route.name === "notifications" && <Notifications user={user} go={go} onBadgeRefresh={bumpBadge} />}
       {route.name === "admin" && <Admin user={user} go={go} openItem={openItem} notify={notify} />}
+      {route.name === "rewards" && <Rewards user={user} go={go} notify={notify} />}
       {route.name === "login" && <Login onAuth={onAuth} go={go} />}
       {route.name === "register" && <Register onAuth={onAuth} go={go} />}
 

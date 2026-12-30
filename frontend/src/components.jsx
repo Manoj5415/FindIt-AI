@@ -114,7 +114,7 @@ export function Logo({ onClick }) {
   );
 }
 
-export function Nav({ user, page, go, unread, onLogout }) {
+export function Nav({ user, page, go, unread, onLogout, points }) {
   const link = (key, label) => (
     <button key={key} className={`nav-link ${page === key ? "active" : ""}`} onClick={() => go(key)}>{label}</button>
   );
@@ -126,6 +126,7 @@ export function Nav({ user, page, go, unread, onLogout }) {
         {link("board", "Board")}
         {link("report", "Report item")}
         {user && link("myitems", "My items")}
+        {user && link("rewards", "Rewards")}
         {user && (
           <button className={`nav-link bell ${page === "notifications" ? "active" : ""}`} onClick={() => go("notifications")}>
             Alerts{unread > 0 && <span className="bell-badge">{unread > 99 ? "99+" : unread}</span>}
@@ -137,6 +138,11 @@ export function Nav({ user, page, go, unread, onLogout }) {
         {user ? (
           <>
             <span className="user-name">{user.name}{user.role === "admin" && <span className="chip chip-admin">admin</span>}</span>
+            {points && (
+              <span className="muted small" style={{ marginLeft: "0.5rem", marginTop: "0.2rem", display: "inline-block" }}>
+                ⭐ {points} pts
+              </span>
+            )}
             <button className="btn btn-ghost btn-sm" onClick={onLogout}>Logout</button>
           </>
         ) : (
@@ -162,7 +168,8 @@ export function BottomNav({ user, page, go, unread }) {
       {item("board", "Board")}
       <button className="bn-btn primary" onClick={() => go("report")} aria-label="Report an item">+</button>
       {user ? item("myitems", "Mine") : item("login", "Login")}
-      {user ? item("notifications", "Alerts", unread) : item("register", "Join")}
+      {user ? item("rewards", "Rewards") : item("register", "Join")}
+      {user ? item("notifications", "Alerts", unread) : null}
     </nav>
   );
 }

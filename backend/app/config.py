@@ -9,9 +9,12 @@ PROJECT_DIR = BACKEND_DIR.parent
 class Settings:
     def __init__(self):
         # --- database -----------------------------------------------------
+        self.database_type = os.getenv("FINDIT_DATABASE_TYPE", "sqlite")  # sqlite | mongodb
         self.database_url = os.getenv(
             "FINDIT_DATABASE_URL", f"sqlite:///{BACKEND_DIR / 'findit.db'}"
         )
+        self.mongodb_url = os.getenv("FINDIT_MONGODB_URL", "mongodb://localhost:27017")
+        self.mongodb_db = os.getenv("FINDIT_MONGODB_DB", "findit_ai")
         # Production switch documented in README: postgresql+psycopg://... or mysql...
         # --- uploads ------------------------------------------------------
         self.upload_dir = Path(os.getenv("FINDIT_UPLOAD_DIR", str(BACKEND_DIR / "uploads")))

@@ -14,7 +14,7 @@ from . import embeddings
 from .config import settings
 from .database import SessionLocal, init_db
 from .models import Item, User
-from .routers import admin, auth, claims, items, notifications
+from .routers import admin, auth, claims, items, loyalty, notifications
 
 logging.basicConfig(level=logging.INFO, format="%(asctime)s %(name)s %(levelname)s %(message)s")
 log = logging.getLogger("findit")
@@ -29,7 +29,7 @@ app.add_middleware(
     allow_headers=["*"],
 )
 
-for _r in (auth.router, items.router, claims.router, admin.router, notifications.router):
+for _r in (auth.router, items.router, claims.router, admin.router, notifications.router, loyalty.router):
     app.include_router(_r, prefix="/api")
 
 app.mount("/uploads", StaticFiles(directory=str(settings.upload_dir), check_dir=False), name="uploads")

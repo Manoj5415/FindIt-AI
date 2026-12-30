@@ -64,6 +64,11 @@ export const api = {
     request(`/admin/claims/${id}`, { method: "PATCH", body: { action, admin_note } }),
   markReturned: (itemId, handover_code) =>
     request(`/admin/items/${itemId}/return`, { method: "POST", body: { handover_code } }),
+  // Loyalty
+  loyaltyBalance: () => request("/loyalty/balance"),
+  loyaltyCoupons: () => request("/loyalty/coupons"),
+  loyaltyRedeem: (code) => request("/loyalty/redeem", { method: "POST", body: { coupon_code: code } }),
+  loyaltyRedemptions: () => request("/loyalty/redemptions"),
 };
 
 export function saveSession({ access_token, user }) {

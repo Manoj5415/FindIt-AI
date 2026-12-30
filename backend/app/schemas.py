@@ -79,3 +79,36 @@ class StatusIn(BaseModel):
 
 class MessageIn(BaseModel):
     body: str = Field(min_length=1, max_length=2000)
+
+
+class LoyaltyOut(BaseModel):
+    id: int
+    points: int
+    reason: str
+    reference_type: str
+    reference_id: Optional[int] = None
+    created_at: Optional[str] = None
+
+
+class CouponOut(BaseModel):
+    id: int
+    code: str
+    title: str
+    description: str
+    points_required: int
+    discount_type: str
+    discount_value: float
+    expiry_date: Optional[str] = None
+    is_active: bool
+
+
+class RedeemIn(BaseModel):
+    coupon_code: str
+
+
+class RedemptionOut(BaseModel):
+    id: int
+    coupon_code: str
+    title: str
+    points_required: int
+    redeemed_at: Optional[str] = None

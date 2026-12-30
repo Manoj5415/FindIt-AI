@@ -326,6 +326,12 @@ label .input { text-transform: none; letter-spacing: normal; color: var(--text);
 .chip-btn { font-family: var(--mono); font-size: 0.74rem; text-transform: uppercase; letter-spacing: .05em; background: #101012; color: var(--yellow); border: 1.5px dashed var(--border); border-radius: 999px; padding: 0.38rem 0.7rem; min-height: 36px; }
 .chip-btn:hover { border-color: var(--yellow); background: #171408; }
 
+.disabled-card {
+  opacity: 0.55;
+  pointer-events: none;
+  border-color: var(--faint);
+}
+
 /* ---------- mobile bottom bar (handy one-thumb nav) ---------- */
 .bottomnav { display: none; }
 

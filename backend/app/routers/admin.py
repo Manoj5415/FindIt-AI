@@ -8,9 +8,10 @@ from sqlalchemy.orm import Session
 
 from ..config import settings
 from ..database import get_db
-from ..models import Claim, Item, Match, Message, Notification, User
+from ..models import Claim, Item, LoyaltyPoint, Match, Message, Notification, User
 from ..notifications import create_notification
 from ..routers.claims import claim_public
+from ..database import clear_database
 from ..schemas import ClaimDecisionIn, ReturnIn, item_public
 from ..security import get_admin_user
 
@@ -174,6 +175,25 @@ def mark_returned(
     if lost:
         lost.status = "returned"
     db.commit()
+
+    # Award loyalty points to the honest finder
+    finder = db.get(User, found.reporter_id)
+    db.add(
+        LoyaltyPoint(
+            user_id=finder.id,
+            points=100,
+            reason=f"Handover: {found.title}",
+            reference_type="handover",
+            reference_id=claim.id,
+        )
+    )
+    db.commit()
+    create_notification(
+        db, finder.id, "Loyalty points earned!",
+        f"You earned 100 loyalty points for returning “{found.title}”. Redeem them for coupons in Rewards.",
+        kind="points", item_id=found.id,
+    )
+
     title = found.title
     create_notification(db, claim.claimant_id, "Item returned",
                         f"“{title}” has been marked returned. Case closed — thanks for using FindIt AI.",
@@ -182,3 +202,10 @@ def mark_returned(
                         f"“{title}” was handed back to its verified owner. Case closed.",
                         kind="returned", item_id=found.id)
     return {"ok": True, "claim": claim_public(claim, db)}
+
+
+@router.post("/reset-database")
+def reset_database(db: Session = Depends(get_db), admin: User = Depends(get_admin_user)):
+    """Clear ALL data (items, users, claims, loyalty, coupons, etc.) — admin only."""
+    counts = clear_database()
+    return {"ok": True, "deleted": counts}
