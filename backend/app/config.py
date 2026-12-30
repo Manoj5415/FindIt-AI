@@ -45,7 +45,8 @@ class Settings:
         # --- misc ---------------------------------------------------------
         self.auto_seed = os.getenv("FINDIT_AUTO_SEED", "1") == "1"
         self.cors_origins = os.getenv(
-            "FINDIT_CORS_ORIGINS", "http://localhost:5173,http://localhost:5174,http://localhost:4173"
+            "FINDIT_CORS_ORIGINS",
+            "http://localhost:5173,http://localhost:5174,http://localhost:4173,https://manoj5415.github.io",
         ).split(",")
 
 
